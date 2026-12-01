@@ -19,7 +19,7 @@
 <h2 id="spec">Що вміє пристрій</h2>
 <ol>
   <li>Керує одноколірною стрічкою 5 В через AO3400: ШІМ 20 кГц, гамма-корекція, плавне вмикання й вимикання.</li>
-  <li><b>Режим АВТО</b>: вмикає світло, коли спрацював датчик руху та/або дистанції і <b>темно</b> (або завжди — налаштовується). Після останнього спрацювання світить N секунд і плавно гасне.</li>
+  <li><b>Режим АВТО</b>: вмикає світло, коли датчик руху бачить рух і <b>темно</b> (або завжди — налаштовується). Після останнього руху світить N секунд і плавно гасне.</li>
   <li><b>Режим РУЧНИЙ</b>: датчики ігноруються, світло вмикається і вимикається лише кнопкою.</li>
   <li>Показує стан на OLED; усі параметри змінюються в меню кнопками.</li>
   <li>Зберігає налаштування у flash: ESP32 — NVS (<code>Preferences</code>), STM32 — EEPROM-емуляція.</li>
@@ -45,26 +45,26 @@
   <text x="130" y="152" text-anchor="middle" class="d-tb">OFF</text><text x="130" y="172" text-anchor="middle" class="d-ts">стрічка гасне / темна</text>
   <text x="130" y="190" text-anchor="middle" class="d-ts">оцінюємо «темно»</text>
   <circle cx="420" cy="90" r="64" class="d-acc"/>
-  <text x="420" y="86" text-anchor="middle" class="d-tb">ON</text><text x="420" y="106" text-anchor="middle" class="d-ts">світить, тригер є</text>
+  <text x="420" y="86" text-anchor="middle" class="d-tb">ON</text><text x="420" y="106" text-anchor="middle" class="d-ts">світить, рух є</text>
   <circle cx="420" cy="250" r="64" class="d-warn"/>
   <text x="420" y="246" text-anchor="middle" class="d-tb">HOLD</text><text x="420" y="266" text-anchor="middle" class="d-ts">світить, рахує час</text>
 
   <path d="M190 120 C250 70 300 70 354 82" class="d-arrow" marker-end="url(#mk6)"/>
-  <text x="205" y="62" class="d-t">тригер &amp;&amp; (темно || «Завжди»)</text>
+  <text x="205" y="62" class="d-t">рух &amp;&amp; (темно || «Завжди»)</text>
   <path d="M440 152 C452 175 452 180 440 186" class="d-arrow" marker-end="url(#mk6)"/>
-  <text x="462" y="166" class="d-t">тригер зник</text>
+  <text x="462" y="166" class="d-t">рух зник</text>
   <text x="462" y="184" class="d-ts">→ старт таймера</text>
   <path d="M398 190 C388 175 388 165 398 154" class="d-arrow" marker-end="url(#mk6)"/>
-  <text x="250" y="174" class="d-t">тригер знову</text>
+  <text x="268" y="174" class="d-t">рух знову</text>
   <path d="M356 262 C280 280 220 250 180 212" class="d-arrow" marker-end="url(#mk6)"/>
   <text x="170" y="300" class="d-t">минуло «Утримання» секунд</text>
 
   <rect x="560" y="40" width="220" height="250" rx="10" class="d-box"/>
-  <text x="575" y="66" class="d-tb">Тригер =</text>
-  <text x="575" y="90" class="d-tm">Рух</text><text x="650" y="90" class="d-ts">лише PIR</text>
-  <text x="575" y="112" class="d-tm">Дистанція</text><text x="660" y="112" class="d-ts">dist &lt; поріг</text>
-  <text x="575" y="134" class="d-tm">Рух/Дист</text><text x="660" y="134" class="d-ts">АБО (за замовч.)</text>
-  <text x="575" y="156" class="d-tm">Рух+Дист</text><text x="660" y="156" class="d-ts">І</text>
+  <text x="575" y="66" class="d-tb">Рух =</text>
+  <text x="575" y="90" class="d-t">PIR видає HIGH</text>
+  <text x="575" y="112" class="d-t">не коротше, ніж</text>
+  <text x="575" y="134" class="d-t">«Фільтр руху» мс</text>
+  <text x="575" y="156" class="d-ts">(0 мс = одразу)</text>
   <text x="575" y="190" class="d-tb">«Темно» =</text>
   <text x="575" y="212" class="d-t">lux &lt; поріг → так</text>
   <text x="575" y="232" class="d-t">lux &gt; поріг + гіст. → ні</text>
@@ -99,10 +99,8 @@
 <tr><td>Гістерезис</td><td>0–200 lx</td><td class="num">10</td><td>щоб не блимало на межі</td></tr>
 <tr><td>Датчик світла</td><td>BH1750 / Аналог</td><td class="num">BH1750</td><td>аналоговий — LDR або TEMT6000</td></tr>
 <tr><td>Умова</td><td>Лише темно / Завжди</td><td class="num">Лише темно</td><td>«Завжди» — ігнорувати освітленість</td></tr>
-<tr><td>Тригер</td><td>Рух / Дистанція / Рух/Дист / Рух+Дист</td><td class="num">Рух/Дист</td><td>що вважати присутністю людини</td></tr>
 <tr><td>Фільтр руху</td><td>0–2000 мс</td><td class="num">0</td><td><b>програмна чутливість PIR</b></td></tr>
-<tr><td>Утримання</td><td>5–600 с</td><td class="num">30</td><td>скільки світити після останнього тригера</td></tr>
-<tr><td>Поріг дист.</td><td>5–400 см</td><td class="num">80</td><td>«близько», якщо ближче</td></tr>
+<tr><td>Утримання</td><td>5–600 с</td><td class="num">30</td><td>скільки світити після останнього руху</td></tr>
 <tr><td>Яскравість</td><td>5–100 %</td><td class="num">80</td><td>цільова яскравість</td></tr>
 <tr><td>Плавність</td><td>0–5000 мс</td><td class="num">800</td><td>час переходу 0 → 100 %</td></tr>
 <tr><td>Скинути все</td><td>дія</td><td class="num">—</td><td>значення за замовчуванням</td></tr>
@@ -118,16 +116,16 @@
   <text x="4" y="24" style="fill:var(--oled-yellow)">АВТО</text><text x="252" y="24" text-anchor="end" style="fill:var(--oled-yellow)">80%</text>
   <rect x="0" y="30" width="256" height="2" style="fill:var(--oled-yellow)"/>
   <text x="4" y="54" font-size="17" style="fill:var(--oled-blue)">Світло 8.4 lx</text><text x="252" y="54" text-anchor="end" font-size="17" style="fill:var(--oled-blue)">BH</text>
-  <text x="4" y="80" font-size="17" style="fill:var(--oled-blue)">Рух: так</text><text x="252" y="80" text-anchor="end" font-size="17" style="fill:var(--oled-blue)">*Дист 54</text>
+  <text x="4" y="80" font-size="17" style="fill:var(--oled-blue)">Рух: так</text><text x="252" y="80" text-anchor="end" font-size="17" style="fill:var(--oled-blue)">Поріг 30</text>
   <text x="4" y="110" font-size="17" style="fill:var(--oled-blue)">Утримання 12s</text>
   </g>
 </svg>
-<figcaption>Головний екран. «*» означає, що об'єкт ближче за поріг.</figcaption>
+<figcaption>Головний екран. Праворуч від руху — поріг «темно» з налаштувань: його зручно порівнювати з поточним lux.</figcaption>
 </figure>
 <figure style="margin:0">
 <svg viewBox="0 0 256 128" role="img" aria-label="Меню: перегляд" style="background:#000;border-radius:6px">
   <g font-family="monospace" font-size="17">
-  <text x="4" y="24" font-size="20" style="fill:var(--oled-yellow)">Меню</text><text x="252" y="24" text-anchor="end" font-size="20" style="fill:var(--oled-yellow)">2/12</text>
+  <text x="4" y="24" font-size="20" style="fill:var(--oled-yellow)">Меню</text><text x="252" y="24" text-anchor="end" font-size="20" style="fill:var(--oled-yellow)">2/10</text>
   <rect x="0" y="30" width="256" height="2" style="fill:var(--oled-yellow)"/>
   <text x="4" y="52" style="fill:var(--oled-blue)">Поріг світла</text><text x="252" y="52" text-anchor="end" style="fill:var(--oled-blue)">30lx</text>
   <rect x="0" y="58" width="256" height="24" style="fill:var(--oled-blue)"/>
@@ -184,7 +182,7 @@
 <tr><td><code>config.h</code></td><td>піни ESP32/STM32, константи, режим симуляції</td><td>статичний клас-конфіг</td></tr>
 <tr><td><code>Settings.h/.cpp</code></td><td>структура налаштувань, межі, збереження</td><td>ScriptableObject + PlayerPrefs</td></tr>
 <tr><td><code>Buttons.h/.cpp</code></td><td>антибрязкіт, події Short / Long / Repeat</td><td>Input System actions</td></tr>
-<tr><td><code>Sensors.h/.cpp</code></td><td>світло, рух, дистанція; автоперехід на аналог, якщо BH1750 немає</td><td>компоненти-сенсори</td></tr>
+<tr><td><code>Sensors.h/.cpp</code></td><td>світло і рух; автоперехід на аналог, якщо BH1750 немає</td><td>компоненти-сенсори</td></tr>
 <tr><td><code>LedDriver.h/.cpp</code></td><td>ШІМ, гамма, плавний fade</td><td>DOTween</td></tr>
 <tr><td><code>Controller.h/.cpp</code></td><td>режими і state machine</td><td>Animator / GameManager</td></tr>
 <tr><td><code>Ui.h/.cpp</code></td><td>екрани й меню (кирилиця)</td><td>UI Canvas</td></tr>
@@ -196,22 +194,21 @@
   <li><b>Жодного <code>delay()</code></b>: кожен модуль має <code>update(now)</code>, що повертається майже миттєво.</li>
   <li>Апаратні відмінності ESP32 і STM32 сховані за <code>#if defined(ARDUINO_ARCH_ESP32)</code> лише в трьох місцях: піни, ШІМ, збереження.</li>
   <li>Налаштування зберігаються не на кожне натискання, а при виході з меню — flash має обмежену кількість циклів запису.</li>
-  <li>Без BH1750 або датчика дистанції прошивка не падає: переходить на аналоговий датчик або показує «--».</li>
+  <li>Без BH1750 прошивка не падає: автоматично переходить на аналоговий датчик світла.</li>
 </ul>
 
 <h2 id="build">Збірка, прошивка, симуляція</h2>
 <pre><code>cd firmware
 pio run -e esp32c3 -t upload        <span class="c"># реальна плата</span>
 pio device monitor -b 115200
-pio run -e esp32c3_sim              <span class="c"># для Wokwi (HC-SR04 замість VL53L0X)</span></code></pre>
+pio run -e esp32c3_sim              <span class="c"># для Wokwi (фоторезистор замість BH1750)</span></code></pre>
 <p>Очікуваний лог:</p>
 <pre><code>[main] boot
 [cfg] defaults
 [light] BH1750 found
-[dist] VL53L0X ready
-[main] ready, light=BH1750 dist=VL53L0X
-[ctrl] mode=AUTO state=OFF(0s) lux=8.4 dark=1 motion=0 dist=0cm near=0 out=0%
-[ctrl] mode=AUTO state=ON(0s) lux=8.4 dark=1 motion=1 dist=54cm near=1 out=63%</code></pre>
+[main] ready, light=BH1750
+[ctrl] mode=AUTO state=OFF(0s) lux=8.4 dark=1 motion=0 out=0%
+[ctrl] mode=AUTO state=ON(0s) lux=8.4 dark=1 motion=1 out=63%</code></pre>
 
 <h2 id="accept">Критерії приймання</h2>
 <ul class="checklist">
@@ -221,7 +218,7 @@ pio run -e esp32c3_sim              <span class="c"># для Wokwi (HC-SR04 за
   <li><input type="checkbox" id="a4" data-key="a4"><label for="a4">Стрічка, що світить на датчик, не вимикає сама себе</label></li>
   <li><input type="checkbox" id="a5" data-key="a5"><label for="a5">Довге MANUAL перемикає режим; у РУЧНОМУ коротке — вмикає/вимикає</label></li>
   <li><input type="checkbox" id="a6" data-key="a6"><label for="a6">Усі пункти меню змінюються і переживають перезавантаження</label></li>
-  <li><input type="checkbox" id="a7" data-key="a7"><label for="a7">Без BH1750 — працює від аналогового датчика; без датчика дистанції — «--»</label></li>
+  <li><input type="checkbox" id="a7" data-key="a7"><label for="a7">Без BH1750 — працює від аналогового датчика</label></li>
 </ul>
 
 <h2 id="ideas">Ідеї для розвитку</h2>

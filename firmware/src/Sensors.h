@@ -1,6 +1,6 @@
-// Sensors.h — датчики світла, руху та дистанції.
+// Sensors.h — датчики світла і руху.
 // Кожен клас має begin() (як Start у Unity) і update(now) (як Update).
-// update нічого не чекає (майже — див. HC-SR04), тому loop() крутиться швидко.
+// update нічого не чекає, тому loop() крутиться швидко.
 
 #pragma once          // підключати лише один раз
 #include <Arduino.h>  // базові типи і функції Arduino
@@ -38,21 +38,4 @@ class MotionSensor {
   bool raw_ = false;        // останній прочитаний стан піна (true = HIGH)
   bool motion_ = false;     // результат з урахуванням фільтра
   uint32_t highSince_ = 0;  // з якого моменту пін тримається HIGH
-};
-
-// ---------------- Дистанція (VL53L0X або HC-SR04) ----------------
-class DistanceSensor {
- public:
-  void begin();                                // ініціалізувати датчик (який саме — залежить від SIM_MODE)
-  void update(uint32_t now);                   // раз на DIST_PERIOD_MS зробити вимірювання
-  bool found() const { return ok_; }           // датчик відповів при старті
-  bool valid() const { return valid_; }        // є об'єкт у межах вимірювання
-  uint16_t cm() const { return cm_; }          // відстань у сантиметрах (0, якщо не valid)
-  const char* name() const;                    // назва датчика (тіло — у Sensors.cpp)
-
- private:
-  bool ok_ = false;        // датчик знайдено
-  bool valid_ = false;     // останнє вимірювання коректне
-  uint16_t cm_ = 0;        // остання відстань, см
-  uint32_t last_ = 0;      // час останнього вимірювання
 };

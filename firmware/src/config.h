@@ -9,8 +9,9 @@
 // ----------------------------------------------------------------------------
 // Режим симуляції
 // ----------------------------------------------------------------------------
-// SIM_MODE=1 — збірка для Wokwi: замість VL53L0X використовується HC-SR04,
-// а аналоговий датчик світла — фоторезисторний модуль Wokwi (LDR внизу дільника).
+// SIM_MODE=1 — збірка для Wokwi: аналоговий датчик світла — фоторезисторний модуль Wokwi
+// (LDR внизу дільника, інші параметри фоторезистора). BH1750 у Wokwi немає, тож прошивка
+// сама перейде на аналоговий датчик.
 // Значення приходить з platformio.ini (env esp32c3_sim додає прапор -DSIM_MODE=1).
 #ifndef SIM_MODE      // якщо компілятору НЕ передали SIM_MODE через прапор -D...
 #define SIM_MODE 0    // ...вважаємо, що це звичайна збірка для реальної плати
@@ -24,7 +25,7 @@
 #if defined(ARDUINO_ARCH_ESP32)   // PlatformIO сам визначає цей макрос при збірці для ESP32
 // ESP32-C3 Super Mini. Логіка 3.3 В! Strapping-піни: 2, 8, 9.
 // constexpr = константа, відома ще під час компіляції (як const у C#). Пам'яті RAM не займає.
-constexpr int PIN_I2C_SDA    = 6;   // лінія даних шини I2C (BH1750, OLED, VL53L0X висять на ній разом)
+constexpr int PIN_I2C_SDA    = 6;   // лінія даних шини I2C (BH1750 і OLED висять на ній разом)
 constexpr int PIN_I2C_SCL    = 7;   // тактова лінія шини I2C
 constexpr int PIN_LED_PWM    = 10;  // ШІМ на стрічку: -> 100 Ом -> затвор AO3400
 constexpr int PIN_PIR        = 3;   // вихід датчика руху HC-SR501 OUT (видає 3.3 В — можна напряму)
@@ -33,8 +34,6 @@ constexpr int PIN_BTN_UP     = 4;   // кнопка «вгору» (другий
 constexpr int PIN_BTN_DOWN   = 5;   // кнопка «вниз»
 constexpr int PIN_BTN_OK     = 1;   // кнопка «OK / меню»
 constexpr int PIN_BTN_MANUAL = 8;   // кнопка «ручний режим»; вбудований LED світиться при натисканні — це нормально
-constexpr int PIN_US_TRIG    = 2;   // HC-SR04 TRIG — запуск ультразвукового імпульсу (опційно / у симуляції)
-constexpr int PIN_US_ECHO    = 20;  // HC-SR04 ECHO — тривалість відлуння; у Wokwi цей пін називається "RX"
 
 #elif defined(ARDUINO_ARCH_STM32) // а цей макрос визначається при збірці для STM32
 // STM32F411CEU6 Black Pill. PA0 = кнопка KEY, PC13 = вбудований LED — їх не чіпаємо.
@@ -48,8 +47,6 @@ constexpr uint32_t PIN_BTN_UP     = PB12;  // кнопка UP
 constexpr uint32_t PIN_BTN_DOWN   = PB13;  // кнопка DOWN
 constexpr uint32_t PIN_BTN_OK     = PB14;  // кнопка OK
 constexpr uint32_t PIN_BTN_MANUAL = PB15;  // кнопка MANUAL
-constexpr uint32_t PIN_US_TRIG    = PB8;   // HC-SR04 TRIG
-constexpr uint32_t PIN_US_ECHO    = PB9;   // HC-SR04 ECHO; цей пін толерантний до 5 В
 
 #else                                       // будь-яка інша плата...
 #error "Підтримуються лише ESP32 та STM32"  // ...зупиняємо компіляцію з цим повідомленням
@@ -61,7 +58,6 @@ constexpr uint32_t PIN_US_ECHO    = PB9;   // HC-SR04 ECHO; цей пін тол
 // На одній шині I2C кожен пристрій має свою «адресу» (як IP у мережі). 0x.. — шістнадцяткове число.
 constexpr uint8_t I2C_ADDR_BH1750 = 0x23;  // датчик освітленості GY-302 (BH1750), пін ADDR на GND
 constexpr uint8_t I2C_ADDR_OLED   = 0x3C;  // дисплей SSD1306 128x64
-constexpr uint8_t I2C_ADDR_VL53   = 0x29;  // лазерний датчик дистанції VL53L0X
 
 // ----------------------------------------------------------------------------
 // ШІМ стрічки
@@ -106,7 +102,6 @@ constexpr float LDR_GAMMA    = 0.5f;          // нахил характерис
 // ----------------------------------------------------------------------------
 // Як часто щось робимо в loop(). Ніяких delay(): порівнюємо millis() з часом останнього запуску.
 constexpr uint32_t LIGHT_PERIOD_MS = 200;    // читати датчик світла 5 разів на секунду
-constexpr uint32_t DIST_PERIOD_MS  = 120;    // читати дистанцію ~8 разів на секунду
 constexpr uint32_t UI_PERIOD_MS    = 100;    // перемальовувати дисплей 10 разів на секунду
 constexpr uint32_t LOG_PERIOD_MS   = 1000;   // друкувати рядок логу раз на секунду
 constexpr uint32_t MENU_TIMEOUT_MS = 30000;  // через 30 с без натискань меню закривається само

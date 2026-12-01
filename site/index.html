@@ -15,7 +15,7 @@
 
 <section class="hero">
   <h1>Мікроконтролери з нуля: від C# до розумної LED-стрічки</h1>
-  <p class="lead">Покроковий посібник для junior-програміста на C# (Unity) з базовими знаннями електроніки. Ви навчитеся програмувати <b>ESP32-C3</b> і <b>STM32F411</b> з допомогою ШІ-агентів, а в кінці зберете пристрій, який вмикає світло за рухом, освітленням і дистанцією, з меню на OLED-дисплеї.</p>
+  <p class="lead">Покроковий посібник для junior-програміста на C# (Unity) з базовими знаннями електроніки. Ви навчитеся програмувати <b>ESP32-C3</b> і <b>STM32F411</b> з допомогою ШІ-агентів, а в кінці зберете пристрій, який вмикає світло за рухом і освітленням, з меню на OLED-дисплеї.</p>
   <div class="stats">
     <span class="pill ok">≈ 6–8 тижнів</span>
     <span class="pill ok">5–8 год / тиждень</span>
@@ -60,10 +60,10 @@
   <a href="lessons.html">
     <rect x="374" y="40" width="150" height="150" rx="12" class="d-box2"/>
     <text x="449" y="72" text-anchor="middle" class="d-ta">ЕТАП 2</text>
-    <text x="449" y="98" text-anchor="middle" class="d-tb">Уроки 01–08</text>
+    <text x="449" y="98" text-anchor="middle" class="d-tb">Уроки 01–07</text>
     <text x="449" y="124" text-anchor="middle" class="d-ts">кнопки, ШІМ, АЦП</text>
-    <text x="449" y="142" text-anchor="middle" class="d-ts">PIR, I2C, OLED</text>
-    <text x="449" y="160" text-anchor="middle" class="d-ts">дистанція</text>
+    <text x="449" y="142" text-anchor="middle" class="d-ts">PIR, I2C</text>
+    <text x="449" y="160" text-anchor="middle" class="d-ts">OLED-дисплей</text>
     <text x="449" y="180" text-anchor="middle" class="d-ts">тижні 2–4</text>
   </a>
   <a href="06-project.html">
@@ -106,8 +106,7 @@
   <text x="20" y="26" class="d-ts">ВХОДИ</text>
   <rect x="20" y="38" width="200" height="50" rx="9" class="d-box2"/><text x="36" y="60" class="d-tb">Рух</text><text x="36" y="78" class="d-ts">HC-SR501 (PIR)</text>
   <rect x="20" y="98" width="200" height="50" rx="9" class="d-box2"/><text x="36" y="120" class="d-tb">Світло</text><text x="36" y="138" class="d-ts">BH1750 / фоторезистор</text>
-  <rect x="20" y="158" width="200" height="50" rx="9" class="d-warn"/><text x="36" y="180" class="d-tb">Дистанція</text><text x="36" y="198" class="d-ts">VL53L0X — докупити</text>
-  <rect x="20" y="218" width="200" height="50" rx="9" class="d-box2"/><text x="36" y="240" class="d-tb">Кнопки ×4</text><text x="36" y="258" class="d-ts">UP · DOWN · OK · MANUAL</text>
+  <rect x="20" y="158" width="200" height="50" rx="9" class="d-box2"/><text x="36" y="180" class="d-tb">Кнопки ×4</text><text x="36" y="198" class="d-ts">UP · DOWN · OK · MANUAL</text>
 
   <rect x="320" y="70" width="210" height="170" rx="14" class="d-acc"/>
   <text x="425" y="104" text-anchor="middle" class="d-ta">МІКРОКОНТРОЛЕР</text>
@@ -120,7 +119,6 @@
   <path d="M220 63 C270 63 270 120 318 120" class="d-line" marker-end="url(#ar2)"/>
   <path d="M220 123 C270 123 270 140 318 140" class="d-line" marker-end="url(#ar2)"/>
   <path d="M220 183 C270 183 270 165 318 165" class="d-line" marker-end="url(#ar2)"/>
-  <path d="M220 243 C270 243 270 190 318 190" class="d-line" marker-end="url(#ar2)"/>
 
   <text x="620" y="26" class="d-ts">ВИХОДИ</text>
   <rect x="620" y="60" width="100" height="56" rx="9" class="d-box2"/><text x="670" y="86" text-anchor="middle" class="d-tb">AO3400</text><text x="670" y="104" text-anchor="middle" class="d-ts">MOSFET</text>
@@ -136,7 +134,7 @@
   <rect x="644" y="198" width="172" height="14" style="fill:var(--oled-yellow)"/>
   <text x="650" y="209" font-size="10" font-family="monospace" fill="#000" xml:space="preserve">АВТО          80%</text>
   <text x="650" y="228" font-size="10" font-family="monospace" style="fill:var(--oled-blue)" xml:space="preserve">Світло 8.4 lx   BH</text>
-  <text x="650" y="242" font-size="10" font-family="monospace" style="fill:var(--oled-blue)" xml:space="preserve">Рух: так  *Дист 54</text>
+  <text x="650" y="242" font-size="10" font-family="monospace" style="fill:var(--oled-blue)" xml:space="preserve">Рух: так  Поріг 30</text>
   <text x="650" y="256" font-size="10" font-family="monospace" style="fill:var(--oled-blue)">Утримання 12s</text>
   <text x="730" y="292" text-anchor="middle" class="d-ts">OLED 128×64 (I2C)</text>
   <path d="M530 200 C580 200 580 228 618 228" class="d-line" marker-end="url(#ar2)"/>
@@ -152,7 +150,7 @@
   <a class="card" href="03-software.html"><span class="card-num">03</span><h3>Програмне забезпечення</h3><p>VS Code, PlatformIO, STM32CubeIDE: встановлення і перша прошивка.</p></a>
   <a class="card" href="04-simulators.html"><span class="card-num">04</span><h3>Симулятори</h3><p>Wokwi, Falstad, Tinkercad, EasyEDA: що і коли використовувати.</p></a>
   <a class="card" href="05-hardware.html"><span class="card-num">05</span><h3>Компоненти і схема</h3><p>Що у вас є, що докупити, повна схема підключення, правила безпеки.</p></a>
-  <a class="card" href="lessons.html"><span class="card-num">УРОКИ</span><h3>Уроки 01–08</h3><p>Від Blink до датчика дистанції: кожен урок з кодом і завданням «Зміни сам».</p></a>
+  <a class="card" href="lessons.html"><span class="card-num">УРОКИ</span><h3>Уроки 01–07</h3><p>Від Blink до OLED-дисплея: кожен урок з кодом і завданням «Зміни сам».</p></a>
   <a class="card" href="06-project.html"><span class="card-num">06</span><h3>Проєкт: розумна стрічка</h3><p>ТЗ, логіка, меню, архітектура прошивки, критерії приймання.</p></a>
   <a class="card" href="07-stm32.html"><span class="card-num">07</span><h3>Перенесення на STM32</h3><p>Той самий код на Black Pill, потім CubeMX + HAL і налагодження.</p></a>
   <a class="card" href="glossary.html"><span class="card-num">Aa</span><h3>Словник</h3><p>GPIO, ШІМ, АЦП, I2C, pull-up, MOSFET — коротко і з картинками.</p></a>
@@ -171,7 +169,7 @@
 <tr><th>Папка</th><th>Що там</th></tr>
 <tr><td><code>site/</code></td><td>цей посібник (HTML)</td></tr>
 <tr><td><code>docs/</code></td><td>той самий зміст коротко, у Markdown (зручно давати ШІ-агенту)</td></tr>
-<tr><td><code>lessons/</code></td><td>PlatformIO-проєкт з уроками 01–08</td></tr>
+<tr><td><code>lessons/</code></td><td>PlatformIO-проєкт з уроками 01–07</td></tr>
 <tr><td><code>firmware/</code></td><td>фінальна прошивка для ESP32-C3, симуляції Wokwi і STM32F411</td></tr>
 <tr><td><code>CLAUDE.md</code></td><td>опис заліза та правил для ШІ-агента</td></tr>
 </table></div>

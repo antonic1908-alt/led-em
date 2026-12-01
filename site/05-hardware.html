@@ -34,17 +34,15 @@
 </table></div>
 
 <h2 id="buy">Чого бракує — список покупок</h2>
-<div class="callout warn"><span class="callout-title">У вашому наборі немає датчика дистанції</span>А він потрібен за ТЗ. Рекомендовано <b>VL53L0X</b> (лазерний ToF, I2C <code>0x29</code>, 3.3 В, до ~1.2 м) або VL53L1X (до 4 м). Він сидить на тій самій шині I2C, що й дисплей та BH1750, тож додаткові піни не потрібні.</div>
-
 <h3>Обов'язково</h3>
 <div class="table-wrap"><table>
 <tr><th>Позиція</th><th>Навіщо</th><th>Примітка</th></tr>
-<tr><td><b>VL53L0X</b> (або VL53L1X)</td><td>дистанція</td><td>альтернатива — HC-SR04P / RCWL-1601 (3.3 В, ультразвук, 2 піни). Звичайний HC-SR04 (5 В) — лише з дільником на ECHO</td></tr>
+<tr><td><b>LED-стрічка 5 В</b>, одноколірна, 2 дроти</td><td>те, чим керуємо</td><td>SMD2835 60 LED/м — оптимально; потужність на метр — у характеристиках</td></tr>
 <tr><td><b>Блок живлення 5 В</b></td><td>стрічка і вся схема</td><td>струм — див. розрахунок нижче</td></tr>
 <tr><td>DC-гніздо 5.5×2.1 або клемник</td><td>підключення БЖ</td><td></td></tr>
 <tr><td><b>Конденсатор 470–1000 мкФ</b>, 10–16 В</td><td>гасить кидки струму стрічки</td><td>паралельно до живлення стрічки, <b>з дотриманням полярності</b></td></tr>
 <tr><td>Конденсатори 100 нФ (5 шт.)</td><td>фільтр живлення біля модулів</td><td></td></tr>
-<tr><td>Набір резисторів 1/4 Вт</td><td>затвор MOSFET, дільники</td><td>потрібні 100 Ом, 10k, 20k, 100k, 1k + 2k</td></tr>
+<tr><td>Набір резисторів 1/4 Вт</td><td>затвор MOSFET, дільники</td><td>потрібні 100 Ом, 10k, 20k, 100k</td></tr>
 <tr><td>Перехідник SOT-23 → DIP (2–3 шт.)</td><td>AO3400 у макетку</td><td>або паяти на шматок плати</td></tr>
 <tr><td>Макетна плата 830 точок + дроти Dupont</td><td>складання</td><td>M-M і M-F</td></tr>
 <tr><td>USB-C кабель <b>з даними</b></td><td>прошивка</td><td></td></tr>
@@ -106,13 +104,13 @@
   <path d="M414 148 H300" class="w-gnd"/><rect x="20" y="126" width="280" height="44" rx="8" class="d-box2"/>
   <text x="32" y="145" class="d-tb">GND — спільна</text><text x="32" y="162" class="d-ts">БЖ, стрічка, усі модулі</text>
   <path d="M414 196 H300" class="w-pwr"/><rect x="20" y="174" width="280" height="44" rx="8" class="d-box2"/>
-  <text x="32" y="193" class="d-tb">3V3 → живлення модулів</text><text x="32" y="210" class="d-ts">BH1750, OLED, VL53L0X, дільник LDR</text>
+  <text x="32" y="193" class="d-tb">3V3 → живлення модулів</text><text x="32" y="210" class="d-ts">BH1750, OLED, дільник LDR</text>
   <path d="M414 244 H300" class="w-sig"/><rect x="20" y="222" width="280" height="44" rx="8" class="d-acc"/>
   <text x="32" y="241" class="d-tb">Кнопка UP → GND</text><text x="32" y="258" class="d-ts">INPUT_PULLUP</text>
   <path d="M414 292 H300" class="w-sig"/><rect x="20" y="270" width="280" height="44" rx="8" class="d-box2"/>
   <text x="32" y="289" class="d-tb">HC-SR501 OUT (PIR)</text><text x="32" y="306" class="d-ts">VCC модуля → 5V, GND → GND</text>
-  <path d="M414 340 H300" class="w-pwm" stroke-dasharray="6 4"/><rect x="20" y="318" width="280" height="44" rx="8" class="d-box"/>
-  <text x="32" y="337" class="d-t">HC-SR04P TRIG (опційно)</text><text x="32" y="354" class="d-ts">strapping-пін: лише вихід</text>
+  <path d="M414 340 H300" class="d-line" stroke-dasharray="3 4"/><rect x="20" y="318" width="280" height="44" rx="8" class="d-box"/>
+  <text x="32" y="337" class="d-t">GPIO2 — вільний</text><text x="32" y="354" class="d-ts">strapping-пін: краще не займати</text>
   <path d="M414 388 H300" class="w-sig"/><rect x="20" y="366" width="280" height="44" rx="8" class="d-acc"/>
   <text x="32" y="385" class="d-tb">Кнопка OK → GND</text><text x="32" y="402" class="d-ts">INPUT_PULLUP</text>
   <path d="M414 436 H300" class="w-sig"/><rect x="20" y="414" width="280" height="44" rx="8" class="d-box2"/>
@@ -123,17 +121,16 @@
   <path d="M586 148 H700" class="w-sda"/><path d="M586 196 H700" class="w-scl"/>
   <rect x="700" y="128" width="280" height="88" rx="8" class="d-info"/>
   <text x="712" y="148" class="d-tb">Шина I2C: SDA=6, SCL=7</text>
-  <text x="712" y="168" class="d-t">BH1750 0x23 · OLED 0x3C</text>
-  <text x="712" y="186" class="d-t">VL53L0X 0x29</text>
-  <text x="712" y="205" class="d-ts">усі VCC → 3V3, усі GND → GND</text>
+  <text x="712" y="176" class="d-t">BH1750 0x23 · OLED 0x3C</text>
+  <text x="712" y="203" class="d-ts">усі VCC → 3V3, усі GND → GND</text>
   <path d="M586 244 H700" class="w-sig"/><rect x="700" y="222" width="280" height="44" rx="8" class="d-acc"/>
   <text x="712" y="241" class="d-tb">Кнопка MANUAL → GND</text><text x="712" y="258" class="d-ts">при натисканні світиться синій LED</text>
   <path d="M586 292 H700" class="d-line" stroke-dasharray="3 4"/><rect x="700" y="270" width="280" height="44" rx="8" class="d-box"/>
   <text x="712" y="289" class="d-t">BOOT — не підключати</text><text x="712" y="306" class="d-ts">кнопка BOOT на платі</text>
   <path d="M586 340 H700" class="w-pwm"/><rect x="700" y="318" width="280" height="44" rx="8" class="d-warn"/>
   <text x="712" y="337" class="d-tb">ШІМ → 100 Ом → затвор AO3400</text><text x="712" y="354" class="d-ts">див. схему ключа нижче</text>
-  <path d="M586 388 H700" class="w-pwm" stroke-dasharray="6 4"/><rect x="700" y="366" width="280" height="44" rx="8" class="d-box"/>
-  <text x="712" y="385" class="d-t">HC-SR04P ECHO (опційно)</text><text x="712" y="402" class="d-ts">у Wokwi цей пін — «RX»</text>
+  <path d="M586 388 H700" class="d-line" stroke-dasharray="3 4"/><rect x="700" y="366" width="280" height="44" rx="8" class="d-box"/>
+  <text x="712" y="385" class="d-t">RX (GPIO20) — вільний</text><text x="712" y="402" class="d-ts">UART0, можна для власних дослідів</text>
   <path d="M586 436 H700" class="d-line" stroke-dasharray="3 4"/><rect x="700" y="414" width="280" height="44" rx="8" class="d-box"/>
   <text x="712" y="433" class="d-t">TX — вільний</text><text x="712" y="450" class="d-ts">лог завантажувача при старті</text>
 </svg>
@@ -141,7 +138,7 @@
 <div class="legend">
   <span style="--c:var(--w-pwr)">живлення</span><span style="--c:var(--w-gnd)">земля</span>
   <span style="--c:var(--w-sda)">I2C SDA</span><span style="--c:var(--w-scl)">I2C SCL</span>
-  <span style="--c:var(--w-sig)">сигнал</span><span style="--c:var(--w-pwm)">ШІМ / опційно</span>
+  <span style="--c:var(--w-sig)">сигнал</span><span style="--c:var(--w-pwm)">ШІМ</span>
 </div>
 <figcaption>Розташування пінів типове для Super Mini (USB вгорі). Обов'язково звірте з підписами на своїй платі — деякі клони відрізняються.</figcaption>
 </figure>
@@ -153,7 +150,6 @@
 <tr><td>PIR OUT</td><td>GPIO3</td><td>PB0</td></tr>
 <tr><td>Аналоговий датчик світла</td><td>GPIO0</td><td>PA1</td></tr>
 <tr><td>Кнопки UP / DOWN / OK / MANUAL</td><td>GPIO4 / 5 / 1 / 8</td><td>PB12 / 13 / 14 / 15</td></tr>
-<tr><td>HC-SR04 TRIG / ECHO (опційно)</td><td>GPIO2 / GPIO20</td><td>PB8 / PB9</td></tr>
 </table></div>
 
 <h3 id="why-pins">Чому саме ці піни</h3>
@@ -259,14 +255,14 @@ R_ldr = 10k × (3.3 − U) / U</code></pre>
   <li><b>Не подавайте 5 В від БЖ на пін 5V плати, коли підключено USB</b>, без діода Шотткі — два джерела «боротимуться».</li>
   <li><b>100 кОм від затвора на GND</b> — щоб стрічка не спалахувала при старті.</li>
   <li><b>Полярність</b> стрічки, електролітичного конденсатора і БЖ перевіряйте мультиметром до ввімкнення.</li>
-  <li>Нічого 5-вольтового на GPIO ESP32-C3. HC-SR501 OUT = 3.3 В — це нормально. Звичайний HC-SR04 ECHO = 5 В — лише через дільник.</li>
+  <li>Нічого 5-вольтового на GPIO ESP32-C3. HC-SR501 живиться від 5 В, але його вихід OUT = 3.3 В — це нормально.</li>
   <li>Перше ввімкнення — без стрічки або з коротким шматком.</li>
 </ol>
 
 <h2 id="checklist">Чек-лист перевірки заліза</h2>
 <ul class="checklist">
   <li><input type="checkbox" id="h1" data-key="h1"><label for="h1">Мультиметр: 3V3 = 3.2–3.4 В, лінія 5 В = 4.9–5.2 В</label></li>
-  <li><input type="checkbox" id="h2" data-key="h2"><label for="h2">Урок 06: I2C-сканер бачить 0x23 (BH1750), 0x3C (OLED), 0x29 (VL53L0X)</label></li>
+  <li><input type="checkbox" id="h2" data-key="h2"><label for="h2">Урок 06: I2C-сканер бачить 0x23 (BH1750), 0x3C (OLED)</label></li>
   <li><input type="checkbox" id="h3" data-key="h3"><label for="h3">Урок 03: стрічка плавно «дихає», AO3400 після 5 хв на 100 % лише теплий</label></li>
   <li><input type="checkbox" id="h4" data-key="h4"><label for="h4">Урок 05: при русі в Serial з'являється <code>motion=1</code></label></li>
   <li><input type="checkbox" id="h5" data-key="h5"><label for="h5">Усі 4 кнопки дають SHORT/LONG (урок 02 з різними пінами)</label></li>

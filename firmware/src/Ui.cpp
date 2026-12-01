@@ -24,7 +24,6 @@ namespace {  // усе нижче видно лише в цьому файлі
   // Тексти для пунктів-переліків. Індекс у масиві = значення в Settings.
   const char* const OPT_LIGHT[]   = {"BH1750", "Аналог"};                            // LightSource
   const char* const OPT_LMODE[]   = {"Лише темно", "Завжди"};                         // LightMode
-  const char* const OPT_TRIGGER[] = {"Рух", "Дистанція", "Рух/Дист", "Рух+Дист"};     // TriggerMode
 
   // Опис одного пункту меню (таблиця даних замість купи if-ів — як масив ScriptableObject-ів).
   struct MenuItem {
@@ -45,11 +44,9 @@ namespace {  // усе нижче видно лише в цьому файлі
     {"Гістерезис",   &Settings::luxHyst,      0, 200,  0,   K_NUM,  nullptr,     "lx"},
     {"Датчик світла",&Settings::lightSource,  0, 1,    1,   K_ENUM, OPT_LIGHT,   ""},
     {"Умова",        &Settings::lightMode,    0, 1,    1,   K_ENUM, OPT_LMODE,   ""},
-    {"Тригер",       &Settings::trigger,      0, 3,    1,   K_ENUM, OPT_TRIGGER, ""},
     {"Фільтр руху",  &Settings::pirFilterMs,  0, 2000, 100, K_NUM,  nullptr,     "мс"},
     {"Утримання",    &Settings::holdSec,      5, 600,  0,   K_NUM,  nullptr,     "с"},
-    {"Поріг дист.",  &Settings::distCm,       5, 400,  5,   K_NUM,  nullptr,     "см"},
-    {"Яскравість",   &Settings::brightness,   5, 100,  5,   K_NUM,  nullptr,     "%"},
+    {"Яскравість",  &Settings::brightness,   5, 100,  5,   K_NUM,  nullptr,     "%"},
     {"Плавність",    &Settings::fadeMs,       0, 5000, 100, K_NUM,  nullptr,     "мс"},
     {"Скинути все",  nullptr,                 0, 0,    0,   K_RESET,nullptr,     ""},
     {"Вихід",        nullptr,                 0, 0,    0,   K_EXIT, nullptr,     ""},
@@ -214,9 +211,7 @@ void Ui::drawMain(const UiStatus& st) {
 
   oled.setCursor(0, HEADER_H + 2 * LINE_H);               // другий рядок
   oled.print(st.motion ? "Рух: так" : "Рух: ні");         // стан PIR
-  if (!st.distAvailable)  snprintf(buf, sizeof(buf), "Дист --");   // датчика немає
-  else if (!st.distValid) snprintf(buf, sizeof(buf), "Дист >");    // нічого не видно в межах вимірювання
-  else                    snprintf(buf, sizeof(buf), "%sДист %u", st.near ? "*" : "", (unsigned)st.distCm);  // «*» = близько
+  snprintf(buf, sizeof(buf), "Поріг %u", (unsigned)s_.luxThreshold);  // поріг «темно» з налаштувань — зручно порівнювати з lux вище
   oled.setCursor(128 - oled.getUTF8Width(buf), HEADER_H + 2 * LINE_H);  // праворуч
   oled.print(buf);
 

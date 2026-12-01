@@ -16,11 +16,7 @@ struct UiStatus {            // що показати на головному е
   float lux;                 // освітленість, lx
   const char* lightName;     // назва джерела світла ("BH1750" / "ADC")
   bool motion;               // є рух
-  bool distAvailable;        // датчик дистанції є
-  bool distValid;            // датчик дистанції бачить об'єкт
-  uint16_t distCm;           // відстань, см
-  bool near;                 // об'єкт ближче за поріг
-  float ledLevel;            // поточна яскравість, %
+  float ledLevel;           // поточна яскравість, %
 };
 
 class Ui {

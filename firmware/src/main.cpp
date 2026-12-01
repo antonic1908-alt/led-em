@@ -7,7 +7,7 @@
 #include "config.h"      // піни і константи
 #include "Settings.h"    // налаштування та їх збереження
 #include "Buttons.h"     // кнопки
-#include "Sensors.h"     // датчики світла, руху, дистанції
+#include "Sensors.h"     // датчики світла і руху
 #include "LedDriver.h"   // ШІМ стрічки
 #include "Controller.h"  // логіка режимів
 #include "Ui.h"          // дисплей і меню
@@ -18,7 +18,6 @@ Settings cfg;                               // поточні налаштува
 Button btnUp, btnDown, btnOk, btnManual;    // чотири кнопки
 LightSensor light;                          // датчик світла
 MotionSensor pir;                           // датчик руху
-DistanceSensor dist;                        // датчик дистанції
 LedDriver led;                              // драйвер стрічки
 Controller ctrl(cfg);                       // контролер отримує посилання на cfg
 Ui ui(cfg);                                 // UI теж працює з тим самим cfg
@@ -73,11 +72,9 @@ void setup() {
   ui.begin();       // дисплей
   light.begin();    // датчик світла (шукає BH1750)
   pir.begin();      // датчик руху
-  dist.begin();     // датчик дистанції
 
-  // Підсумок старту: які датчики знайдено.
-  Serial.printf("[main] ready, light=%s dist=%s\n",
-                light.bhFound() ? "BH1750" : "ADC", dist.found() ? dist.name() : "none");
+  // Підсумок старту: яке джерело світла знайдено.
+  Serial.printf("[main] ready, light=%s\n", light.bhFound() ? "BH1750" : "ADC");
 }
 
 void loop() {
@@ -91,7 +88,6 @@ void loop() {
 
   light.update(now, cfg.lightSource);   // датчик світла (сам вирішує, чи настав час читати)
   pir.update(now, cfg.pirFilterMs);     // датчик руху з фільтром з налаштувань
-  dist.update(now);                     // датчик дистанції
 
   // 2. Кнопки: меню або головний екран
   if (ui.inMenu()) {                                         // --- відкрите меню ---
@@ -123,7 +119,7 @@ void loop() {
 
   // 3. Логіка
   // Збираємо знімок датчиків (агрегатна ініціалізація: поля по порядку оголошення в struct Inputs).
-  Inputs in{light.lux(), pir.motion(), dist.valid(), dist.cm(), dist.found()};
+  Inputs in{light.lux(), pir.motion()};
   ctrl.update(now, in);   // контролер вирішує, чи світити
 
   // 4. Вихід
@@ -135,18 +131,18 @@ void loop() {
     lastUi = now;                         // запам'ятати час
     char stateText[32];                   // буфер для тексту стану
     makeStateText(stateText, sizeof(stateText), now);  // заповнити його
-    // Заповнюємо UiStatus по порядку полів: режим, текст, lux, джерело, рух, дистанція…, яскравість.
+    // Заповнюємо UiStatus по порядку полів: режим, текст, lux, джерело світла, рух, яскравість.
     UiStatus st{ctrl.mode(), stateText, light.lux(), light.usingBh() ? "BH" : "ADC",
-                pir.motion(), dist.found(), dist.valid(), dist.cm(), ctrl.isNear(), led.level()};
+                pir.motion(), led.level()};
     ui.draw(now, st);                     // намалювати і відправити на OLED
   }
 
   if (now - lastLog >= LOG_PERIOD_MS) {   // раз на секунду — рядок логу в Serial Monitor
     lastLog = now;
     // Один рядок з усім станом: його зручно скопіювати ШІ-агенту для діагностики.
-    Serial.printf("[ctrl] mode=%s state=%s(%lus) lux=%.1f dark=%d motion=%d dist=%ucm near=%d out=%d%%\n",
+    Serial.printf("[ctrl] mode=%s state=%s(%lus) lux=%.1f dark=%d motion=%d out=%d%%\n",
                   ctrl.mode() == MODE_AUTO ? "AUTO" : "MANUAL", stateName(ctrl.state()),
                   (unsigned long)ctrl.holdLeftSec(now), light.lux(), ctrl.dark(), pir.motion(),
-                  (unsigned)dist.cm(), ctrl.isNear(), (int)(led.level() + 0.5f));
+                  (int)(led.level() + 0.5f));
   }
 }  // loop() завершився — ядро Arduino одразу викличе його знову

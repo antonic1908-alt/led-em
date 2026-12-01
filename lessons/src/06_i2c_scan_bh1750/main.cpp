@@ -22,7 +22,6 @@ void scanI2C() {
       Serial.printf("[i2c] found 0x%02X", addr);                          // %02X — шістнадцяткове, 2 цифри
       if (addr == 0x23 || addr == 0x5C) Serial.print("  (BH1750)");       // підказки, що це може бути
       if (addr == 0x3C || addr == 0x3D) Serial.print("  (SSD1306 OLED)");
-      if (addr == 0x29) Serial.print("  (VL53L0X)");
       Serial.println();                          // кінець рядка
       found++;                                   // +1 знайдений
     }

@@ -4,7 +4,7 @@
 
 Навчальний комплект для людини, яка вміє програмувати на C# (Unity) на рівні junior і має базові знання електроніки, але ще не працювала з мікроконтролерами.
 
-**Кінцева мета:** LED-стрічка 5V вмикається за рухом, освітленістю та дистанцією до датчика. Є ручний режим, а налаштування змінюються на OLED-дисплеї кнопками.
+**Кінцева мета:** LED-стрічка 5V вмикається за рухом і освітленістю. Є ручний режим, а налаштування змінюються на OLED-дисплеї кнопками.
 
 ## З чого почати
 1. Відкрийте посібник **онлайн** (посилання вище) або локально — **`site/index.html`** подвійним кліком. Це основна, ілюстрована версія посібника.
@@ -21,7 +21,7 @@
 | Компоненти, закупівля, схема | [docs/05_hardware_bom_wiring.md](docs/05_hardware_bom_wiring.md) | [05-hardware](https://antonic1908-alt.github.io/led-em/05-hardware.html) |
 | ТЗ і архітектура проєкту | [docs/06_project_spec.md](docs/06_project_spec.md) | [06-project](https://antonic1908-alt.github.io/led-em/06-project.html) |
 | Перенесення на STM32 | [docs/07_stm32_port.md](docs/07_stm32_port.md) | [07-stm32](https://antonic1908-alt.github.io/led-em/07-stm32.html) |
-| Уроки 01–08 | [lessons/](lessons/) | [lessons](https://antonic1908-alt.github.io/led-em/lessons.html) |
+| Уроки 01–07 | [lessons/](lessons/) | [lessons](https://antonic1908-alt.github.io/led-em/lessons.html) |
 | Словник термінів | — | [glossary](https://antonic1908-alt.github.io/led-em/glossary.html) |
 | Контекст для ШІ-агента | [CLAUDE.md](CLAUDE.md) | — |
 

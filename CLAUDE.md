@@ -9,7 +9,6 @@
 | Світло (основний) | GY-302 BH1750 | I2C 0x23 |
 | Світло (аналоговий) | GL5516 / GM5528 у дільнику з 10k до 3V3, або TEMT6000 | ADC |
 | Рух | HC-SR501 (живлення 5V, вихід 3.3V) | цифровий вхід |
-| Дистанція | VL53L0X (I2C 0x29) — треба докупити; у симуляції HC-SR04 | I2C / TRIG+ECHO |
 | Дисплей | SSD1306 0.96" 128x64, жовто-синій (верхні 16 px жовті) | I2C 0x3C |
 | Кнопки | 4 шт.: UP, DOWN, OK, MANUAL → GND, INPUT_PULLUP | цифрові входи |
 | Ключ стрічки | AO3400 N-MOSFET, low-side, 100 Ω у затворі, 100k затвор→GND | ШІМ |
@@ -22,12 +21,12 @@
 | PIR | GPIO3 | PB0 |
 | Аналоговий датчик світла | GPIO0 (ADC1_CH0) | PA1 |
 | Кнопки UP / DOWN / OK / MANUAL | GPIO4 / GPIO5 / GPIO1 / GPIO8 | PB12 / PB13 / PB14 / PB15 |
-| HC-SR04 TRIG / ECHO | GPIO2 / GPIO20 | PB8 / PB9 |
 
 Обмеження:
 - **Логіка 3.3V.** Не подавай 5V на GPIO ESP32-C3.
 - **Strapping-піни ESP32-C3:** GPIO2, GPIO8, GPIO9. GPIO9 — кнопка BOOT. GPIO8 — вбудований LED (active-low).
 - PA0 на Black Pill зайнятий кнопкою KEY, PC13 — вбудований LED.
+- **Датчика відстані в проєкті немає** (прибрано у грудні 2026): стрічка вмикається лише за рухом (PIR) і освітленістю. Не додавай його без запиту користувача.
 
 ## Структура
 - `docs/` — Markdown-посібник (коротка версія).
@@ -41,7 +40,7 @@ cd firmware
 pio run -e esp32c3                 # зібрати для реальної ESP32-C3
 pio run -e esp32c3 -t upload       # прошити
 pio device monitor -b 115200       # лог
-pio run -e esp32c3_sim             # збірка для Wokwi (HC-SR04 замість VL53L0X)
+pio run -e esp32c3_sim             # збірка для Wokwi (фоторезисторний модуль замість BH1750)
 pio run -e blackpill               # STM32F411
 cd ../lessons && pio run -e l01_blink
 ```

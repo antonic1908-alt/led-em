@@ -102,7 +102,7 @@
 <h3 id="setup">Що налаштувати один раз</h3>
 <ol>
   <li><b><code>CLAUDE.md</code> у корені проєкту</b> (вже є). Агент читає його автоматично. Там: залізо, таблиця пінів, адреси I2C, обмеження (3.3 В, strapping-піни), команди збірки, правила.</li>
-  <li><b>Datasheet-и в <code>docs/datasheets/</code></b>: PDF з сайтів виробників (AO3400, BH1750, SSD1306, VL53L0X). Кажіть агенту: «спершу прочитай datasheet».</li>
+  <li><b>Datasheet-и в <code>docs/datasheets/</code></b>: PDF з сайтів виробників (AO3400, BH1750, SSD1306). Кажіть агенту: «спершу прочитай datasheet».</li>
   <li><b>PlatformIO CLI доступний з терміналу</b>, щоб агент міг виконати <code>pio run</code> (див. <a href="03-software.html">03</a>).</li>
   <li><b>Wokwi</b>: <code>diagram.json</code> + <code>wokwi.toml</code> у <code>firmware/</code>. Для автоматичних перевірок є Wokwi CLI: <code>wokwi-cli --timeout 10000 --expect-text "[main] ready"</code> (потрібен токен; умови див. на wokwi.com/pricing).</li>
   <li><b>Git</b>: коміт після кожного кроку, що працює. Якщо агент «наламав» — <code>git restore .</code>.</li>
