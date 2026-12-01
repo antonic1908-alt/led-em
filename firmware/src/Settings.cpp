@@ -13,7 +13,8 @@
 // Анонімний namespace = «private static» на рівні файлу: ці імена не видно з інших .cpp.
 namespace {
   constexpr uint32_t MAGIC   = 0x4C454453;  // «підпис» 'LEDS' у кодах ASCII — ознака, що у flash саме наші дані
-  constexpr uint16_t VERSION = 1;           // версія формату; збільшуйте, якщо змінюєте структуру Settings
+  constexpr uint16_t VERSION = 2;           // версія формату; збільшуйте, якщо змінюєте структуру Settings
+                                            // (v2: прибрано датчик відстані — поля trigger і distCm)
 
   // Blob — те, що реально пишемо у flash: підпис + версія + самі налаштування + контрольна сума.
   struct Blob {
@@ -46,11 +47,9 @@ Settings defaults() {
   s.luxHyst      = 10;                // гістерезис 10 lx
   s.lightSource  = LIGHT_BH1750;      // основний датчик — цифровий BH1750
   s.lightMode    = LIGHTMODE_DARK_ONLY; // вмикатися лише в темряві
-  s.trigger      = TRIG_PIR_OR_DIST;  // рух АБО хтось близько
   s.pirFilterMs  = 0;                 // без додаткового фільтра PIR
   s.holdSec      = 30;                // світити 30 с після останнього руху
-  s.distCm       = 80;                // «близько» — ближче за 80 см
-  s.brightness   = 80;                // 80 % яскравості
+  s.brightness  = 80;                // 80 % яскравості
   s.fadeMs       = 800;               // плавне вмикання за 0.8 с
   s.mode         = MODE_AUTO;         // стартуємо в автоматичному режимі
   return s;                           // повертаємо КОПІЮ структури (для маленьких struct це нормально)
@@ -62,10 +61,8 @@ void clamp(Settings& s) {
   s.luxHyst      = clampU16(s.luxHyst, 0, 200);        // гістерезис: 0..200 lx
   s.lightSource  = clampU16(s.lightSource, 0, 1);      // лише два джерела світла
   s.lightMode    = clampU16(s.lightMode, 0, 1);        // лише два режими світла
-  s.trigger      = clampU16(s.trigger, 0, 3);          // чотири варіанти логіки датчиків
   s.pirFilterMs  = clampU16(s.pirFilterMs, 0, 2000);   // фільтр PIR: 0..2 с
   s.holdSec      = clampU16(s.holdSec, 5, 600);        // утримання: 5 с .. 10 хв
-  s.distCm       = clampU16(s.distCm, 5, 400);         // дистанція: 5..400 см
   s.brightness   = clampU16(s.brightness, 5, 100);     // яскравість: 5..100 %
   s.fadeMs       = clampU16(s.fadeMs, 0, 5000);        // fade: 0..5 с
   s.mode         = clampU16(s.mode, 0, 1);             // AUTO або MANUAL

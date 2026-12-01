@@ -13,15 +13,8 @@ const char* stateName(State st) {
 }
 
 void Controller::update(uint32_t now, const Inputs& in) {
-  // ---- Тригер «є людина» ----
-  near_ = in.distAvailable && in.distValid && in.distCm < s_.distCm;  // «близько»: датчик є, бачить об'єкт і той ближче порогу
-  switch (s_.trigger) {                                               // яку логіку обрано в меню
-    case TRIG_PIR:          trigger_ = in.motion; break;              // лише рух
-    case TRIG_DIST:         trigger_ = near_; break;                  // лише дистанція
-    case TRIG_PIR_AND_DIST: trigger_ = in.motion && near_; break;     // рух І близько
-    case TRIG_PIR_OR_DIST:                                            // рух АБО близько...
-    default:                trigger_ = in.motion || near_; break;     // ...і він же для будь-якого незнайомого значення
-  }                                                                   // break обов'язковий: у C++ case «провалюється» в наступний
+  // ---- Тригер «є людина» = датчик руху PIR (фільтр уже врахований у MotionSensor) ----
+  trigger_ = in.motion;
 
   // ---- «Темно» з гістерезисом ----
   // Оцінюємо ЛИШЕ коли стрічка вимкнена: інакше її власне світло
@@ -47,13 +40,13 @@ void Controller::update(uint32_t now, const Inputs& in) {
   // ---- Скінченний автомат ----
   switch (state_) {
     case State::Off:                                                  // ВИМКНЕНО:
-      if (trigger_ && lightOk) state_ = State::On;                    // є людина і темно → вмикаємо
+      if (trigger_ && lightOk) state_ = State::On;                    // є рух і темно → вмикаємо
       break;
     case State::On:                                                   // ГОРИТЬ:
-      if (!trigger_) { state_ = State::Hold; holdStart_ = now; }      // людина зникла → починаємо відлік утримання
+      if (!trigger_) { state_ = State::Hold; holdStart_ = now; }      // руху більше немає → починаємо відлік утримання
       break;
     case State::Hold:                                                 // УТРИМАННЯ:
-      if (trigger_) state_ = State::On;                               // людина повернулась → знову On
+      if (trigger_) state_ = State::On;                               // рух з'явився знову → знову On
       else if (now - holdStart_ >= (uint32_t)s_.holdSec * 1000UL) state_ = State::Off;  // час вийшов → вимикаємо
       break;                                                          // (holdSec * 1000 — секунди в мілісекунди)
   }

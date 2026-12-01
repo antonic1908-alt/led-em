@@ -9,10 +9,11 @@
     { file: "03-software.html",      num: "03", title: "Програмне забезпечення", group: "Посібник" },
     { file: "04-simulators.html",    num: "04", title: "Симулятори та онлайн-інструменти", group: "Посібник" },
     { file: "05-hardware.html",      num: "05", title: "Компоненти і схема", group: "Посібник" },
-    { file: "lessons.html",          num: "Л",  title: "Уроки 01–08", group: "Практика" },
+    { file: "lessons.html",          num: "Л",  title: "Уроки 01–07", group: "Практика" },
     { file: "06-project.html",       num: "06", title: "Проєкт: розумна стрічка", group: "Практика" },
     { file: "07-stm32.html",         num: "07", title: "Перенесення на STM32", group: "Практика" },
-    { file: "glossary.html",         num: "Aa", title: "Словник термінів", group: "Довідка" }
+    { file: "glossary.html",         num: "Aa", title: "Словник термінів", group: "Довідка" },
+    { file: "components.html",       num: "₴",  title: "Компоненти: що купити", group: "Довідка" }
   ];
 
   function store(key, val) {

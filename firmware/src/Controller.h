@@ -5,17 +5,14 @@
 
 #pragma once          // підключати лише один раз
 #include <Arduino.h>  // базові типи
-#include "Settings.h" // налаштування (пороги, режим, логіка датчиків)
+#include "Settings.h" // налаштування (пороги, режим)
 
-// Стани автомата: Off — вимкнено, On — є тригер, Hold — тригер зник, світимо ще holdSec секунд.
+// Стани автомата: Off — вимкнено, On — є рух, Hold — рух зник, світимо ще holdSec секунд.
 enum class State : uint8_t { Off, On, Hold };
 
 struct Inputs {          // знімок датчиків на цей кадр (заповнюється в main.cpp)
   float lux;             // освітленість, lx
   bool motion;           // PIR бачить рух
-  bool distValid;        // датчик дистанції бачить об'єкт
-  uint16_t distCm;       // відстань до об'єкта, см
-  bool distAvailable;    // чи взагалі є датчик дистанції
 };
 
 class Controller {
@@ -34,8 +31,7 @@ class Controller {
   RunMode mode() const { return (RunMode)s_.mode; }  // поточний режим; (RunMode) — приведення типу, як у C#
   State state() const { return state_; }             // поточний стан автомата
   bool dark() const { return dark_; }                // чи вважаємо, що зараз темно
-  bool trigger() const { return trigger_; }          // чи є «людина» за обраною логікою датчиків
-  bool isNear() const { return near_; }              // чи об'єкт ближче за поріг
+  bool trigger() const { return trigger_; }          // чи є рух (з урахуванням фільтра PIR)
   uint32_t holdLeftSec(uint32_t now) const;          // скільки секунд лишилось у стані Hold
 
  private:
@@ -44,8 +40,7 @@ class Controller {
   bool manualOn_ = false;      // у ручному режимі: стрічка ввімкнена?
   bool dark_ = false;          // результат оцінки «темно» (з гістерезисом)
   bool darkInit_ = false;      // чи вже робили першу оцінку «темно»
-  bool trigger_ = false;       // результат логіки датчиків
-  bool near_ = false;          // об'єкт ближче за поріг
+  bool trigger_ = false;       // є рух
   uint32_t holdStart_ = 0;     // коли почався стан Hold (millis)
 };
 

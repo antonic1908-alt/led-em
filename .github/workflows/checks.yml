@@ -20,7 +20,7 @@ jobs:
           - project: firmware
             envs: -e esp32c3 -e esp32c3_sim -e blackpill
           - project: lessons
-            envs: -e l01_blink -e l02_button -e l03_pwm_mosfet -e l04_adc_ldr -e l05_pir -e l06_i2c_bh1750 -e l07_oled -e l08_distance
+            envs: -e l01_blink -e l02_button -e l03_pwm_mosfet -e l04_adc_ldr -e l05_pir -e l06_i2c_bh1750 -e l07_oled
     steps:
       - uses: actions/checkout@v7                 # завантажити код
       - uses: actions/cache@v6                    # кеш компіляторів і платформ — щоб наступні запуски були швидші
