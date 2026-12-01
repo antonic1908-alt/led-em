@@ -23,6 +23,7 @@
 | Перенесення на STM32 | [docs/07_stm32_port.md](docs/07_stm32_port.md) | [07-stm32](https://antonic1908-alt.github.io/led-em/07-stm32.html) |
 | Уроки 01–07 | [lessons/](lessons/) | [lessons](https://antonic1908-alt.github.io/led-em/lessons.html) |
 | Словник термінів | — | [glossary](https://antonic1908-alt.github.io/led-em/glossary.html) |
+| Компоненти: повний список і альтернативи в Україні | [docs/05_hardware_bom_wiring.md](docs/05_hardware_bom_wiring.md#повний-список-і-альтернативи-в-україні) | [components](https://antonic1908-alt.github.io/led-em/components.html) |
 | Контекст для ШІ-агента | [CLAUDE.md](CLAUDE.md) | — |
 
 ## Швидкий старт (коли ПЗ вже встановлено)

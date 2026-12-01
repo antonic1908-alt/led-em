@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Компоненти: що купити</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+<style>
+  table.bom td, table.bom th { vertical-align: top; }
+  table.bom tr.grp th { background: var(--surface-2); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  table.bom td:first-child { min-width: 170px; }
+  table.bom td:nth-child(3) { min-width: 260px; }
+  table.bom .v { color: var(--accent); font-weight: 700; }
+  table.bom small { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Компоненти: що купити</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+
+<h1>Компоненти: повний список і альтернативи</h1>
+<p class="lead">Усе, що потрібно для уроків і фінального проєкту, в одній таблиці. Для кожної позиції — одна-дві альтернативи, які можна знайти в Україні, і що доведеться змінити в коді, якщо взяти альтернативу.</p>
+
+<div class="callout tip"><span class="callout-title">Як читати таблицю</span>
+<span class="pill ok">є</span> — у вас уже є; <span class="pill buy">купити</span> — потрібно для проєкту; <span class="pill">бажано</span> — не обов'язково, але дуже допомагає.
+<span class="v">✓</span> біля магазину — пропозицію знайдено пошуком у грудні 2026 року. Без позначки — поширена деталь, шукайте за назвою. Ціни й наявність швидко змінюються, тому тут їх не наведено: перевіряйте на сторінці товару.</div>
+
+<div class="table-wrap"><table class="bom">
+<tr><th>Компонент</th><th>Статус</th><th>Альтернативи (1–2) і що змінити</th><th>Де шукати в Україні</th></tr>
+
+<tr class="grp"><th colspan="4">Мікроконтролери</th></tr>
+<tr><td><b>ESP32-C3 Super Mini</b><br><small>основна плата, 1 шт.</small></td><td><span class="pill ok">є</span></td>
+<td>1) <b>ESP32-C3-DevKitM-1</b> (офіційна плата Espressif) — той самий чип і всі піни, код без змін; саме вона стоїть у Wokwi.<br>2) <b>Seeed XIAO ESP32C3</b> — менша й якісніша, але GPIO0 і GPIO1 не виведені: датчик світла й кнопку OK треба перенести на інші піни в <code>config.h</code>.</td>
+<td>Super Mini — Prom.ua <span class="v">✓</span>; XIAO ESP32C3 — RCS Components (під замовлення) <span class="v">✓</span></td></tr>
+<tr><td><b>STM32F411CEU6 Black Pill</b><br><small>друга плата, 1 шт.</small></td><td><span class="pill ok">є</span></td>
+<td>1) <b>Black Pill STM32F401CCU6</b> — та сама розпіновка, дешевша; у <code>platformio.ini</code> змінити <code>board = blackpill_f401cc</code>.<br>2) <b>Nucleo-F411RE</b> — офіційна плата ST з вбудованим ST-Link (не потрібен окремий програматор); <code>board = nucleo_f411re</code>, піни проєкту на ній є. USB-роз'єму для самого МК немає, тож лог іде через ST-Link: прибрати прапори USB CDC з <code>platformio.ini</code>.<br><small>Blue Pill (STM32F103C8) не підходить: прошивка (~75 КБ) більша за її 64 КБ flash.</small></td>
+<td>WeAct Black Pill — RCS Components і мережа «Радіомаг» <span class="v">✓</span>, Bigl.ua <span class="v">✓</span></td></tr>
+
+<tr class="grp"><th colspan="4">Датчики</th></tr>
+<tr><td><b>GY-302 (BH1750)</b><br><small>основний датчик світла, I2C 0x23</small></td><td><span class="pill ok">є</span></td>
+<td>1) <b>TEMT6000 або фоторезистор</b> (вже є) — прошивка сама переходить на аналоговий датчик, якщо BH1750 немає; змін не треба.<br>2) <b>VEML7700</b> (I2C 0x10, точніший у темряві) — потрібна інша бібліотека, тобто зміни в <code>Sensors.cpp</code>.</td>
+<td>Prom.ua, Rozetka, магазини для Arduino — за назвою «BH1750», «GY-302», «VEML7700»</td></tr>
+<tr><td><b>GL5516 / GM5528 / TEMT6000</b><br><small>аналоговий датчик світла</small></td><td><span class="pill ok">є</span></td>
+<td>1) <b>GL5528 / GL5537</b> — інші фоторезистори тієї ж серії: змінити <code>LDR_RL10_OHM</code> і <code>LDR_GAMMA</code> у <code>config.h</code>.<br>2) Модуль «фоторезистор + компаратор» (з аналоговим виходом AO) — підключати лише AO.</td>
+<td>Prom.ua, магазини радіодеталей</td></tr>
+<tr><td><b>HC-SR501</b><br><small>датчик руху (PIR)</small></td><td><span class="pill ok">є</span></td>
+<td>1) <b>AM312</b> або <b>HC-SR505</b> — мініатюрні PIR без потенціометрів; AM312 живіть від 3V3. Код без змін (час утримання задає прошивка).<br>2) <b>RCWL-0516</b> — мікрохвильовий: бачить крізь пластик і тонкі стіни, тому більше хибних спрацювань; вихід 3.3 В, код без змін.</td>
+<td>HC-SR501 — Епіцентр, Prom.ua <span class="v">✓</span>; AM312, HC-SR505 — Prom.ua <span class="v">✓</span>; RCWL-0516 — Rozetka, Епіцентр <span class="v">✓</span></td></tr>
+
+<tr class="grp"><th colspan="4">Дисплей і кнопки</th></tr>
+<tr><td><b>OLED 0.96" SSD1306</b> 128×64, I2C 0x3C</td><td><span class="pill ok">є</span></td>
+<td>1) <b>OLED 0.96" SSD1306</b> білий або синій — код без змін (просто немає жовтої смуги).<br>2) <b>OLED 1.3" SH1106</b> — більший екран; змінити один рядок у <code>Ui.cpp</code> (і в уроці 07): <code>U8G2_SH1106_128X64_NONAME_F_HW_I2C</code>.</td>
+<td>Prom.ua, Rozetka — за назвою «OLED 0.96 I2C», «SH1106 1.3»</td></tr>
+<tr><td><b>Кнопки SMD 12×7 мм</b>, 4 шт.</td><td><span class="pill ok">є</span></td>
+<td>1) <b>Тактові кнопки 6×6 мм (виводні, THT)</b> — встромляються в макетку без пайки; код без змін.<br>2) <b>Сенсорні модулі TTP223</b> — при дотику дають HIGH, а не LOW: у <code>Buttons.cpp</code> замінити <code>INPUT_PULLUP</code> на <code>INPUT</code> і інвертувати перевірку.</td>
+<td>6×6 — будь-який магазин радіодеталей; TTP223 — Prom.ua <span class="v">✓</span></td></tr>
+
+<tr class="grp"><th colspan="4">Силова частина</th></tr>
+<tr><td><b>AO3400</b> (SOT-23)<br><small>ключ стрічки</small></td><td><span class="pill ok">є</span></td>
+<td>1) <b>IRLZ44N</b> (TO-220) — logic-level, встромляється в макетку без перехідника, витримує довгі стрічки.<br>2) <b>SI2302</b> (SOT-23) — той самий корпус і розводка, до ~2 А.<br><small>Не беріть IRFZ44N (без «L») і готові модулі на IRF520: від 3.3 В вони відкриваються не повністю й гріються.</small></td>
+<td>IRLZ44N — Bigl.ua, Prom.ua <span class="v">✓</span>; SI2302 — магазини радіодеталей</td></tr>
+<tr><td><b>LED-стрічка 5 В</b>, одноколірна, 2 дроти</td><td><span class="pill buy">купити</span></td>
+<td>1) <b>SMD2835, 60 LED/м</b> (≈ 1–1.2 А/м) — оптимально.<br>2) <b>SMD5050, 60 LED/м</b> — яскравіша, але ≈ 2–3 А/м: потрібен потужніший БЖ і MOSFET у корпусі TO-220.</td>
+<td>Rozetka, Епіцентр, Prom.ua, світлотехнічні магазини</td></tr>
+<tr><td><b>Блок живлення 5 В</b><br><small>струм = довжина × А/м × 1.3</small></td><td><span class="pill buy">купити</span></td>
+<td>1) <b>Мережевий адаптер 5 В 3–4 А</b> зі штекером 5.5×2.1 — найбезпечніше, 230 В сховані в корпусі.<br>2) <b>Mean Well LRS-35-5</b> (5 В, 7 А) — для довших стрічок; відкриті клеми 230 В, тож лише в корпусі й обережно.</td>
+<td>Адаптери — Rozetka, Епіцентр, Prom.ua; Mean Well — у дистриб'юторів за артикулом</td></tr>
+<tr><td><b>DC-гніздо 5.5×2.1</b> або клемник</td><td><span class="pill buy">купити</span></td>
+<td>1) Гніздо з гвинтовими клемами («DC female adapter»).<br>2) Клемник KF301 на 2 контакти.</td><td>магазини радіодеталей, Prom.ua</td></tr>
+<tr><td><b>Конденсатор 1000 мкФ</b>, 10–16 В</td><td><span class="pill buy">купити</span></td>
+<td>1) 470 мкФ 16 В — для коротких стрічок.<br>2) 2 × 470 мкФ паралельно.</td><td>магазини радіодеталей</td></tr>
+<tr><td><b>Резистори</b>: 100 Ом, 10 кОм, 20 кОм, 100 кОм; <b>конденсатори 100 нФ</b></td><td><span class="pill buy">купити</span></td>
+<td>1) Набір резисторів 1/4 Вт (кілька десятків номіналів).<br>2) Затвор: 47–220 Ом замість 100 Ом, 47–100 кОм замість 100 кОм.</td><td>магазини радіодеталей, Prom.ua</td></tr>
+
+<tr class="grp"><th colspan="4">Монтаж</th></tr>
+<tr><td><b>Перехідник SOT-23 → DIP</b>, 2–3 шт.</td><td><span class="pill buy">купити</span></td>
+<td>1) Обійтися без нього, взявши IRLZ44N (TO-220).<br>2) Припаяти AO3400 на шматок макетної плати з дротами.</td><td>магазини радіодеталей</td></tr>
+<tr><td><b>Макетна плата 830 точок</b> + дроти Dupont (M-M, M-F)</td><td><span class="pill buy">купити</span></td>
+<td>1) Дві плати по 400 точок.<br>2) Набір перемичок замість Dupont — охайніше для постійної схеми.</td><td>Prom.ua, Rozetka</td></tr>
+<tr><td><b>USB-C кабель з даними</b></td><td><span class="pill buy">купити</span></td>
+<td>1) Будь-який кабель від смартфона, що передає дані.<br>2) Короткий кабель 0.3–0.5 м — менше перешкод.</td><td>будь-який магазин техніки</td></tr>
+
+<tr class="grp"><th colspan="4">Інструменти і налагодження</th></tr>
+<tr><td><b>Мультиметр</b></td><td><span class="pill buy">купити</span></td>
+<td>1) Будь-який з вимірюванням постійної напруги й «прозвонкою».<br>2) Модель з автодіапазоном — простіше для початківця.</td><td>Rozetka, Епіцентр, Prom.ua</td></tr>
+<tr><td><b>Паяльник</b> + припій, флюс</td><td><span class="pill buy">купити</span></td>
+<td>1) Паяльна станція з регулюванням температури.<br>2) USB-паяльник (на кшталт TS101/Pinecil) — компактний.</td><td>Rozetka, Prom.ua</td></tr>
+<tr><td><b>ST-Link V2</b> (клон)<br><small>для STM32</small></td><td><span class="pill">бажано</span></td>
+<td>1) Обійтися без нього: прошивка через USB DFU (BOOT0 + NRST).<br>2) Оригінальний ST-LINK від ST — надійніший, але дорожчий.</td><td>Rozetka, Prom.ua <span class="v">✓</span>, Епіцентр <span class="v">✓</span></td></tr>
+<tr><td><b>Діод Шотткі</b> SS34 / 1N5819</td><td><span class="pill">бажано</span></td>
+<td>1) 1N5822 (виводний, на більший струм).<br>2) Не живити ESP32 від БЖ, поки підключено USB.</td><td>магазини радіодеталей</td></tr>
+<tr><td><b>Логічний аналізатор</b> 8 каналів, 24 МГц</td><td><span class="pill">бажано</span></td>
+<td>1) Обійтися логом у Serial Monitor.<br>2) Простий осцилограф-модуль (наприклад, DSO138) — для ШІМ.</td><td>Prom.ua, Rozetka</td></tr>
+</table></div>
+
+<h2 id="shops">Де купувати</h2>
+<ul>
+  <li><b>Prom.ua, Bigl.ua</b> — маркетплейси з багатьма продавцями модулів для Arduino. Перевіряйте точну назву моделі й статус «в наявності».</li>
+  <li><b>Rozetka, Епіцентр</b> — зручна доставка; частина позицій продається через сторонніх продавців.</li>
+  <li><b>RCS Components / мережа «Радіомаг»</b> (Київ, Львів, Харків, Одеса, Дніпро) — дистриб'ютор компонентів: оригінальні плати й транзистори, частина позицій під замовлення.</li>
+</ul>
+
+<div class="callout warn"><span class="callout-title">Перед покупкою</span>Звіряйте точне маркування: в оголошеннях часто плутають схожі моделі (IRLZ44N ↔ IRFZ44N, ESP32-C3 ↔ ESP32-H2 Super Mini, Black Pill F411 ↔ F401). Наявність і ціни в таблиці не наведено навмисно — вони змінюються щотижня.</div>
+
+<p>Як усе це з'єднати — на сторінці <a href="05-hardware.html">«Компоненти і схема»</a>.</p>
+
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>
